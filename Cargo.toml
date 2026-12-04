@@ -30,7 +30,7 @@ rust-version = "1.91"
 almondbread-math = { path = "crates/almondbread-math" }
 almondbread-core = { path = "crates/almondbread-core" }
 almondbread-render = { path = "crates/almondbread-render" }
-uniffi = "0.32"
+uniffi = "0.33"
 
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "deny"
