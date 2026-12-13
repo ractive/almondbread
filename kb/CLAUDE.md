@@ -75,9 +75,11 @@ copyleft project. Cite which file or post a fact came from.
   see these as links, so every ID in `sources` must also appear as a link in
   the page's `# Citations`, and after `hyalo mv` update the IDs by hand
   (`hyalo find --property 'sources~=old-name'` finds them).
-- `plan` pages (`plans/<milestone-slug>.md`, one per milestone in
-  the milestone table of `roadmap.md`, the page "the roadmap" refers to; the
-  ranked technique steps its rows cite are in `synthesis/deep-zoom-rendering-techniques.md`):
+- `plan` pages (`plans/<milestone-slug>.md`, one per planned feature milestone in
+  the milestone table of `roadmap.md` (F1–F10, BB, A11Y; most rows have no plan page)
+  and one per parked idea with no row (e.g. `3d-worlds`). In instructions "the roadmap"
+  means `roadmap.md`; older wiki pages also use it for the ranked technique steps in
+  `synthesis/deep-zoom-rendering-techniques.md`, which the rows cite):
   frontmatter `milestone` (e.g. `F3`), `status` (`proposed|planned|in-progress|done|dropped`),
   `priority` (number, the order), `effort` (`S` days, `M` 1–2 weeks, `L` 3–6 weeks,
   `XL` months), `appeal` (`low|medium|high`), `audience` (list: `casual`, `education`,
@@ -87,8 +89,8 @@ copyleft project. Cite which file or post a fact came from.
   (`## ` headings, enforced): Goal, Scope, Non-goals, Design sketch, Affected modules (our
   files), Verification (acceptance criteria, including how to prove the Mandelbrot fast path is
   unaffected: bit-identical fields and a `bench` A/B ≈ 1.0), Review gate (what the user tries
-  before the next step), Risks, Open questions, Effort breakdown. Keep `status` in sync with
-  the milestone's row in `roadmap.md`; weak evidence is marked `(unverified)` as everywhere.
+  before the next step), Risks, Open questions, Effort breakdown. A plan whose milestone has a row keeps
+  `status` in sync with that row in `roadmap.md`; weak evidence is marked `(unverified)` as everywhere.
 - Every technical claim carries a citation inline:
   `(src: [mathr: Deep zoom theory and practice (2021)](../sources/mathr-deep-zoom-theory.md) §BLA)`.
   Unsourced claims are marked `(unverified)`. Our own measurements say so, with date, machine

@@ -162,13 +162,15 @@ While another agent is working in the tree, commit only with explicit
 pathspecs (`git commit -- <paths>`): a plain `git commit` also takes what
 that agent has staged.
 
-The main session steers and reviews. A coding task that can be briefed as a
-self-contained piece goes to a fresh-context agent with a self-contained
-brief; an edit the main session can make and verify in a few tool calls it
-makes itself, because every agent starts by re-reading this file and the code.
+The main session steers and reviews. An edit the main session can make and
+verify in a few tool calls it makes itself, because every agent starts by
+re-reading this file and the code; another coding task that can be briefed as
+a self-contained piece goes to a fresh-context agent with a self-contained
+brief.
 An agent that was given a brief does the work itself.
 Verify every change with the final set for its kind (table below, run once
-at the end) and headless renders that are actually looked at. "The
+at the end; a kind the table does not list takes the Rust-core row's final
+set) and headless renders that are actually looked at. "The
 process is running" is not a launch check: prove the renderer initialised
 and drew a frame, in both the `swift run` and the Xcode-built app.
 Interactive smoothness (frame rate and latency while panning and zooming)
@@ -213,6 +215,8 @@ with relative Markdown links (`[Title](../techniques/bla.md)`), not
 Before implementing a technique, read its page (`hyalo read
 techniques/<name>.md`), its rank in the "Ranked implementation roadmap"
 section of `synthesis/deep-zoom-rendering-techniques.md`, and the milestone
-table in `roadmap.md` (milestone status; "the roadmap" means this page); cite
+table in `roadmap.md` (milestone status; "the roadmap" in instructions and
+requests means this page, while older wiki pages use it for the synthesis
+page's ranked roadmap); cite
 pages in code comments as `kb: techniques/bla`. When work produces new knowledge (benchmarks,
 pitfalls, decisions), file it in the wiki and log it.
