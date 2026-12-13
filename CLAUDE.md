@@ -211,7 +211,8 @@ with relative Markdown links (`[Title](../techniques/bla.md)`), not
 `[[wikilinks]]`, every page ends with a `# Citations` list, and
 `hyalo lint` (OKF profile) must be clean.
 Before implementing a technique, read its page (`hyalo read
-techniques/<name>.md`) and the roadmap in
-`synthesis/deep-zoom-rendering-techniques.md`; cite pages in code comments
-as `kb: techniques/bla`. When work produces new knowledge (benchmarks,
+techniques/<name>.md`), its rank in the "Ranked implementation roadmap"
+section of `synthesis/deep-zoom-rendering-techniques.md`, and the milestone
+table in `roadmap.md` (milestone status; "the roadmap" means this page); cite
+pages in code comments as `kb: techniques/bla`. When work produces new knowledge (benchmarks,
 pitfalls, decisions), file it in the wiki and log it.
