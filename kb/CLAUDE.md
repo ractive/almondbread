@@ -92,7 +92,8 @@ copyleft project. Cite which file or post a fact came from.
 - Every technical claim carries a citation inline:
   `(src: [mathr: Deep zoom theory and practice (2021)](../sources/mathr-deep-zoom-theory.md) §BLA)`.
   Unsourced claims are marked `(unverified)`. Our own measurements say so, with date, machine
-  and build (`measured 2026-10-14, M1 Pro, release`).
+  and Cargo profile (`measured 2026-11-05, M1 Pro, dist`); recorded numbers come from `dist`,
+  `release` only for an A/B whose two sides both used it (root `CLAUDE.md`, Build).
 - A `source` page's `raw` field is its path under `kb/raw/` as in the
   manifest; for material not saved, give the URL and write `raw: "web"`.
 - Formulas in LaTeX-ish inline code or `$...$`; pseudocode in fenced
