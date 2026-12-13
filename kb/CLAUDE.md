@@ -12,7 +12,7 @@ paths stable.
 - `raw/`: the source material, unchanged: PDFs, saved web pages and their
   `.txt` conversions, and raw research notes (`raw/research/<title>/`).
   Never edit a raw file. Large or copyrighted files are not committed
-  (see `.gitignore`); `sources/manifest.json` says how to get them back.
+  (see `../.gitignore`); `sources/manifest.json` says how to get them back.
 - `sources/manifest.json`: one entry per raw file: path, title, authors,
   year, URL, size, SHA-256, terms, method (`fetch`, `zip-member`, `manual`,
   `derived`), and the `wiki` pages that describe it.

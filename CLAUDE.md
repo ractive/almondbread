@@ -137,8 +137,8 @@ and quit by themselves):
 
 ## Environment variables
 
-Behaviour is not switched by environment variables: a decided choice is the only code. What
-is left measures, traces or drives tests.
+Behaviour is not switched by environment variables: a decided choice is the only code. The
+variables below measure, trace or drive tests.
 
 | Variable | Purpose |
 |---|---|
@@ -162,9 +162,13 @@ While another agent is working in the tree, commit only with explicit
 pathspecs (`git commit -- <paths>`): a plain `git commit` also takes what
 that agent has staged.
 
-The main session steers and reviews; coding tasks go to fresh-context
-agents with a self-contained brief. Verify every change with builds of all
-three targets and headless renders that are actually looked at. "The
+The main session steers and reviews. A coding task that can be briefed as a
+self-contained piece goes to a fresh-context agent with a self-contained
+brief; an edit the main session can make and verify in a few tool calls it
+makes itself, because every agent starts by re-reading this file and the code.
+An agent that was given a brief does the work itself.
+Verify every change with the final set for its kind (table below, run once
+at the end) and headless renders that are actually looked at. "The
 process is running" is not a launch check: prove the renderer initialised
 and drew a frame, in both the `swift run` and the Xcode-built app.
 Interactive smoothness (frame rate and latency while panning and zooming)
