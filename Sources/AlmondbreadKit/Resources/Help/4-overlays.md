@@ -47,6 +47,8 @@ That is what the black of the Mandelbrot set means: it is exactly the points who
 
 In a Julia view the panel turns into the **Mandelbrot panel**: the Mandelbrot view you came from, with a crosshair at the point c whose Julia set you are looking at. Click or tap it to go back there (or press **⇧U**). It shows in every Julia view, also when the Julia panel was off; **U** hides it.
 
+**⇧U** (or *Julia twin* in the control center) opens the Julia set of the view's centre at the same zoom: near a Misiurewicz point the two pictures look alike. The status at the top left then shows its c, called k there.
+
 ## Compass
 
 When the picture is turned, a compass shows where north is. Click it to turn the picture upright, or drag it to turn.

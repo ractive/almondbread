@@ -74,4 +74,4 @@ move: jump
 
 Back in seahorse valley. Choose a seahorse and follow its tail inwards. Keep zooming into the centre of the spiral: it turns and turns and never ends.
 
-**End tour** (or **Esc** twice) brings back your view and settings.
+**Finish** ends the tour and you stay here. **End tour** (or **Esc** twice) takes you back to the view you had before the tour. Both bring back your own settings.

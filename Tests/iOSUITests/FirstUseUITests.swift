@@ -350,14 +350,8 @@ final class FirstUseUITests: XCTestCase {
         XCTAssertTrue(start.waitForExistence(timeout: 5), "no tour Start")
         start.tap()
         settle(2)
-        if !isPad {
-            app.swipeDown(velocity: .fast)
-            settle(1)
-            if control.value as? String == "shown" { app.swipeDown(velocity: .fast) }
-        } else if control.isHittable {
-            control.tap()
-        }
-        settle(2)
+        // The tour closes the control center itself.
+        XCTAssertEqual(control.value as? String, "hidden", "the control center stayed open")
         shot("tour-1")
         var steps = 1
         while steps < 20 {

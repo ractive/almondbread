@@ -3,6 +3,26 @@
 One entry per operation, grouped under `## YYYY-MM-DD` date headings, newest first (OKF §7).
 Add entries with `hyalo okf log`; never rewrite old ones.
 
+## 2026-12-29
+
+- **Decision:** One-piece tour: MLC is now proven in Lean (Kurik, 25 December 2026; sources/jaswal-mlc-preprints), so the status step says 'proven, and checked by a computer', dated 29 December, with no expert review known, instead of 'claimed'. Found in the status check before the release
+
+## 2026-12-26
+
+- **Decision:** The Julia set's (?) popover is cut from about 240 to 110 words (it had outgrown the rule of 3-6 short lines); the Julia twin (⇧U) moved to the help page 'Overlays'. New capture scene --ui-demo=help-julia. The one-piece tour keeps its dated status text
+
+## 2026-12-25
+
+- **Decision:** The status overlay no longer jumps while its text changes: it grows at once and shrinks only to what the last 2 s needed (SteadySize; decisions/controls 'Render progress')
+- **Decision:** Starting a tour closes the control center (it covers the picture); at the end it is back as before, unless the user changed it meanwhile (TourPanel; decisions/controls 'Guided tours')
+- **Decision:** One-piece tour: a step 'Why is there a limit?' gives the idea of the primitive-copies proof (free space round the small Julia sets); the bulb chains are one paragraph of the status step, still 11 steps (decisions/controls 'The one-piece tour', sources/jaswal-mlc-preprints)
+- **Decision:** Shorter texts after the user's read: the one-piece tour is 11 steps and half the words, with the link from chains of copies to the question made explicit; the cockpit's (?) popover is back to the rule of 3-6 short lines (it had grown to 350 words), its touch details moved to the help page. See decisions/controls 'The one-piece tour'
+- **Decision:** Finish stays, End tour goes back: 'Finish' (or the right arrow) on a tour's last step keeps the view and its fractal and restores only the user's settings; 'End tour' and Esc twice go back to the start view as before; every tour's last card says so. Fixed on the way: a tour started from another fractal played in that fractal, not in its own (Step::apply took the saved formula). See decisions/controls 'Guided tours'
+
+## 2026-12-23
+
+- **Decision:** One-piece tour: new tour 'One piece, everywhere?' on MLC and the claimed proof of December 2026 (sources/jaswal-mlc-preprints); its status step is dated and must be checked before each release (decisions/controls 'The one-piece tour')
+
 ## 2026-11-07
 
 - **Research:** Allocation, repeated stages and PGO audit: nothing to gain. The orbit does not allocate (0.01-0.26 % in the allocator), frame CPU is 0.14 ms of 8.3 ms, reference and tables are not repeated; a near-ideal allocator gives journey and autopilot 1-2 % CPU and 5-9 % wall; PGO makes the orbit 2-16 % slower, output identical. Compose on every refresh during compute further stays open, unmeasured (synthesis/benchmarks)

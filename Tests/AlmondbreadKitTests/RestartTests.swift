@@ -250,6 +250,32 @@ final class RestartTests: XCTestCase {
         }
     }
 
+    /// "Finish" stays at the view the tour ended on, in its fractal, with the user's own look;
+    /// that fractal and look are what a restart opens with.
+    func testFinishingATourStaysWhereItEnded() async throws {
+        try await session { l in
+            l.model.selectFormula("burningship")
+            l.model.paletteID = "fire"
+            l.model.orbitEnabled = false
+            l.model.startTour("feigenbaum")
+            l.model.tourGo(Int(l.model.tour?.count ?? 1) - 1)
+            XCTAssertTrue(l.model.orbitEnabled, "the last step shows the orbit")
+            try l.explorer.setViewport(re: "-1.4", im: "0", scale: 1e-5)
+            let view = l.explorer.viewport()
+            l.model.tourNext()
+            XCTAssertNil(l.model.tour)
+            sameView(l.explorer.viewport(), view, "Finish left the view")
+            XCTAssertEqual(l.model.formula, "mandelbrot")
+            XCTAssertEqual(l.explorer.settings().formula, "mandelbrot")
+            XCTAssertEqual(l.model.paletteID, "fire")
+            XCTAssertFalse(l.model.orbitEnabled)
+        }
+        try await session { l in
+            XCTAssertEqual(l.model.formula, "mandelbrot")
+            XCTAssertEqual(l.model.paletteID, "fire")
+        }
+    }
+
     /// After a turned view the family choice comes back to the Mandelbrot set.
     func testThePickerGetsBackFromATurnedView() async throws {
         try await session { l in

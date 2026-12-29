@@ -116,7 +116,7 @@ struct TourCard: View {
                     .help("The previous step (←)")
                 Button(last ? "Finish" : "Next ›") { model.tourNext() }
                     .buttonStyle(.borderedProminent)
-                    .help(last ? "End the tour (→)" : "The next step (→)")
+                    .help(last ? "End the tour and stay here: your settings come back (→)" : "The next step (→)")
             }
             #if os(iOS)
             // Finger-sized buttons (kb: decisions/controls "Touch"); ← → on an iPad keyboard too.

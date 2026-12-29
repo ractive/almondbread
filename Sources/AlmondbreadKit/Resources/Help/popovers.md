@@ -28,19 +28,22 @@ On the whole-set map the first steps are joined by a line, and the next 100 000 
 
 ## julia
 
-Every point c has a picture of its own: keep c fixed and start the rule from every number z instead of from 0. The starts whose numbers stay small form the **Julia set** of c, filled in with the inside's colour; the others take the palette's colours.
+Every point c has a picture of its own: keep c fixed and start the rule from every number z. The starts whose numbers stay small form the **Julia set** of c.
 
-The panel shows the Julia set of the orbit's point: the point under the pointer (on iPhone and iPad: the middle of the picture, or where you chose *Orbit Here*), and it changes as that point moves. Where c is inside the Mandelbrot set its Julia set is one connected piece; outside it falls apart into dust. **U** shows or hides it.
+The panel shows it for the point under the pointer (on iPhone and iPad: the middle of the picture, or where you chose *Orbit Here*). Inside the Mandelbrot set it is one piece; outside it is dust.
 
-Click or tap the panel to open that Julia set as the main view and zoom it as deep as the Mandelbrot set. Or **⌘-click** any point of the picture (on a Mac, or an iPad with a keyboard and a trackpad or mouse) to open exactly that point's Julia set, without moving the pointer to the panel. **⇧U** (or *Julia twin* in the control center) opens the Julia set of the view's centre at the same zoom: near a Misiurewicz point the two pictures look alike. The status shows its c (called k there) and the way back; **⇧U** goes back too. In a Julia view this panel shows the Mandelbrot view you came from, a crosshair at k: click or tap it to return.
+Click or tap the panel to open that Julia set, or **⌘-click** any point of the picture to open that point's. In a Julia view the panel shows the way back: click or tap it. **U** shows or hides the panel.
 
 ## cockpit
 
-How the zoom is driven, like the levels of a car: **Manual** (the steering wheel: you do everything), **Cruise** (the speedometer: **E** / **Q** set a speed in or out, you steer), **Autopilot** (the plane, **Z**: it steers to interesting places), **Journey** (the sparkles, **J**: from landmark to landmark). The lit icon is the level now; click an icon to switch.
+Four ways to fly. Click or tap an icon to switch:
 
-The bar and the big number are the speed flown now. In cruise the small line is the gear you chose, 1 to 26: "gear 5" zooming in, "reverse 3" zooming out, with "boost" while depth speeds the zoom-out up (more in the higher gears). In the autopilot and on a journey, "target" shows your set speed while the speed flown differs from it, for example while speeding up, braking or waiting for the picture. The lane icon is lane assist (**L**): in cruise it steers you away from featureless areas. Steering by hand (**W A S D**, drag, stick) or zooming with the wheel or trackpad takes over. In the autopilot the mouse only suggests a direction: it picks its next places on that side, shown by the target marker's ring.
+- {icon:cockpit-manual} **Manual**: you do everything.
+- {icon:cockpit-cruise} **Cruise** (**E** in, **Q** out): it keeps the speed, you steer.
+- {icon:cockpit-autopilot} **Autopilot** (**Z**): it finds interesting places by itself.
+- {icon:cockpit-journey} **Journey** (**J**): it flies from landmark to landmark.
 
-On iPhone and iPad: tap an icon to switch. The throttle at the edge of the screen is a gear lever: where its knob stands is the gear. Slide it up to fly in (higher is faster), down to fly out, to the middle (M) to stop; it stays where you leave it. Tap a notch to jump to that gear, the arrows at the ends for one gear more or less; a double tap stops. The knob shows the gear ("+3" in, "−2" out) and moves by itself when the keys, the cockpit, the autopilot or a journey change the speed. While something flies, rest a finger to steer and swipe to move the picture: in cruise a resting finger steers towards it, on a journey it takes the wheel, in the autopilot it suggests a direction; a swipe moves the picture while the zoom goes on. The long-press menu is there when nothing flies.
+The bar shows the speed. The lane icon (**L**) keeps a cruise away from empty areas. **Esc** stops.
 
 ## iterations
 

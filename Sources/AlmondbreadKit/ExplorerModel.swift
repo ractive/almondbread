@@ -1575,10 +1575,10 @@ public final class ExplorerModel {
         if tourEscapeArmed { tourEscapeArmed = false }
     }
 
-    /// "Next ›" (→): the next step; on the last one the tour ends.
+    /// "Next ›" (→): the next step; on the last one "Finish".
     public func tourNext() {
         guard let t = tour else { return }
-        if Int(t.index) + 1 >= Int(t.count) { endTour() } else { tourGo(Int(t.index) + 1) }
+        if Int(t.index) + 1 >= Int(t.count) { finishTour() } else { tourGo(Int(t.index) + 1) }
     }
 
     /// "‹ Back" (←).
@@ -1593,14 +1593,20 @@ public final class ExplorerModel {
         takeTour(info)
     }
 
+    /// "Finish" on the last step: the settings before the tour come back, the view stays (kb:
+    /// decisions/controls "Guided tours").
+    public func finishTour() { closeTour { $0.finishTour() } }
+
     /// "End tour" (Esc twice): the settings before the tour come back and the view flies back
     /// (`fly` false: jumps back at once).
-    public func endTour(fly: Bool = true) {
+    public func endTour(fly: Bool = true) { closeTour { $0.endTour(fly: fly) } }
+
+    private func closeTour(_ close: (Explorer) -> TourStepInfo?) {
         disarmTourEscape()
         guard let explorer else { return }
         let saved = tourSaved
         tourSaved = nil
-        if let info = explorer.endTour(fly: fly) { takeTour(info) }
+        if let info = close(explorer) { takeTour(info) }
         tour = nil
         if let look = saved?.lookID { lookID = look }
         save()
@@ -1627,7 +1633,7 @@ public final class ExplorerModel {
             if tourGoalMet { tourGoalMet = false }
         }
         if tour != next { tour = next }
-        // Reaching the last step counts as done (Finish or End tour there are the same).
+        // Reaching the last step counts as done (with Finish or End tour).
         if let t = next, t.count > 0, t.index + 1 >= t.count { markTourDone(t.tourId) }
         host?.requestFrames()
     }

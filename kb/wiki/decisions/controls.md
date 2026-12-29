@@ -1755,6 +1755,9 @@ it is, honestly.
     (25 s time constant) and claims nothing more.
   The bias is pessimistic, so the line speeds up towards the end instead of racing to 95 %
   and stalling.
+- **The panel's size is steady** (`SteadySize`, 2026-12-25; the user saw it "jump nervously" while a
+  view computed). It fits its longest line, and these lines change several times a second. It grows
+  at once and shrinks only to what was needed during the last 2 s, in width and height.
 - **HUD text** (`HUDProgressLine`, a leaf view reading the change-only `progressText`), e.g.
   "refining · 2.1 M of 10 M steps · 3 % of pixels left · ~40 s". Stage words: reference
   orbit, preparing, seeding, preview, refining, resolving (extension), anti-aliasing (with
@@ -1852,7 +1855,7 @@ the badge for free. Only the circle plus 2.5 pt takes presses (unit test `help::
 the panels and the canvas keep every other click.
 
 **Checks.** `--ui-demo=help-canvas` (the cosmic scale's popover pressed on its badge),
-`help-control` (the Iterations & quality popover) and `help-window` (the help window, a
+`help-cockpit` and `help-julia` (those popovers), `help-control` (the Iterations & quality popover) and `help-window` (the help window, a
 window of its own behind all others) write `build/screens/help-*.png`, the window plus its
 popover windows composited (`UIDemo.captureWithPopovers`).
 
@@ -1869,9 +1872,10 @@ tour on the Feigenbaum point. Core: `crates/almondbread-core/src/tour.rs` (forma
 | Input | Action |
 | --- | --- |
 | View ▸ Tours ▸ (a tour); control center "Tours" ▸ Start; a place's "Tour" button (places a tour names); a topic link ("What's a period?"); "Next tour" on a tour's last step | starts it at step 1 |
-| → or "Next ›" (last step: "Finish") | next step |
+| → or "Next ›" | next step |
+| → or "Finish" on the last step | ends the tour and **stays at the view**; the settings from before the tour come back (2026-12-25) |
 | ← or "‹ Back" | previous step |
-| "End tour", or Esc twice within 2 s | ends the tour; the first Esc stops motion like any Esc, and the card says "Press Esc again to end the tour" (2026-10-21: one Esc was too harsh, and the welcome tour's "press Esc" to stop a cruise ended the tour) |
+| "End tour", or Esc twice within 2 s | ends the tour: the settings from before come back and the view goes back to where the tour started; the first Esc stops motion like any Esc, and the card says "Press Esc again to end the tour" (2026-10-21: one Esc was too harsh, and the welcome tour's "press Esc" to stop a cruise ended the tour) |
 | anything else (pan, zoom, places, autopilot, journey, overlays) | as without a tour; the card stays |
 
 **Tours are data.** One Markdown file per tour in `crates/almondbread-core/tours/<id>.md`, listed in
@@ -1935,7 +1939,7 @@ Step keys (all optional; unknown keys, repeated keys and bad values are errors w
 | `circle` | `re, im, radius[, text]` (radius > 0 in the plane's units, text up to 32 characters) | a thin gold circle on a dark one (2026-10-28), drawn where it crosses the canvas (not where the view lies wholly inside or outside it), its text beside the first point of the ring from the top right that is on the canvas and off the tour card; labelled points keep clear of the text. The steps tour draws radius 2 round 0, where z escapes. Not carried over |
 | `platform` | `mac`, `touch`, `phone`, `pad` (comma list) | the step is shown only there (`touch` = phone and pad); elsewhere it is left out and its settings do not carry over |
 | `highlight` | a UI element (below) | a pulsing gold ring around it; the card moves out of its way. Not carried over |
-| `control-center` | `open` or `closed` | opens or closes the control center on entering the step; at the tour's end it is back as before. Not carried over |
+| `control-center` | `open` or `closed` | opens or closes the control center on entering the step ("The control center in a tour" below). Not carried over |
 | `goal` | `zoom-in`, `zoom-out`, `move`, `turn` | something to try: the card says "Your turn: try it", then "Well done!" once done (2× zoom, 100 view points, 10°), counted from the view on entering the step (or where a flight lands). Next always works. Not with a view in the same step |
 | `pi-hunt` | `neck` or `cusp` | the π meter's guided hunt (the view eases to the valley, the probe slides down the line to ε = 1e-8 / 1e-16 while the meter counts); switches the meter on; its own step only (not carried over, also started again going back to it); no view keys with it |
 
@@ -1998,9 +2002,18 @@ journey, the π hunt). Each step's settings replace the renderer's (the learned 
 stays) and its view is flown to (the fly-to path) or jumped to; Rust returns the step with the
 resulting settings, which the Swift model mirrors without pushing back (as after `go_to_place`).
 While a tour runs, the settings persisted to user defaults are the saved ones, so quitting
-mid-tour keeps the user's look. The end restores the saved settings and flies back to the saved
-view; changes made during the tour are dropped with them. Manual exploring during a step is
+mid-tour keeps the user's look. Both ends restore the saved settings (changes made to them during
+the tour are dropped). "End tour" flies back to the saved view. "Finish" stays at the view, in the
+fractal it shows (`Host::finish_tour`; the saved formula does not come back, and in a view that is
+not a Julia set the way back of a Julia view the tour was started from is dropped): decided
+2026-12-25, because the last step says "Your turn" and going on from there is the point; being
+thrown back to the start view was unexpected. Every tour's last card says what the two buttons do. Manual exploring during a step is
 allowed; Next continues from the next step's definition.
+
+**The control center in a tour** (user request 2026-12-25; `TourPanel`). Starting a tour, also the
+next one, closes it: it covers the picture the cards talk about. At the end (Finish or End tour) it
+is back as before the first tour, unless the user has opened or closed it since the tour last set
+it: some last cards send the user there. Check: `--ui-demo=tour-<id> --ui-demo-sidebar`.
 
 **Fly only when it is short** (decided 2026-10-26). A step's view without `move: jump`, and the
 end's way back, fly only when the flight lands within `TRAVEL_FLY_MAX_SECONDS` = 5 s at the
@@ -2543,6 +2556,55 @@ tour), so that step turns the orbit off.
 
 Checked in the app (2026-10-19, `--ui-demo=tour-misiurewicz`): fates as above; the 1e300 fork is
 the same three-way fork.
+
+### The one-piece tour (2026-12-23)
+
+`tours/one-piece.md` ("One piece, everywhere?", place `dendrite-i`, after the Misiurewicz tour), 11
+steps, user request 2026-12-23: what "the Mandelbrot set is locally connected" (MLC) asks, and what
+the proof of December 2026 says
+(src: [Jaswal: The Mandelbrot set is locally connected (preprints and a Lean proof)](../sources/jaswal-mlc-preprints.md)).
+
+**The arc** (rewritten 2026-12-25 after the user's read: 14 steps and 1800 words lost the thread
+from the period-n minibrots to the question). One piece → one piece inside every small circle? →
+it fails where crowded parts stay long (the comb) → open only in endless chains of copies → a
+chain, 3, 12, 60 → **every copy is one piece, so if the copies shrink to a point, every circle
+round it holds a whole copy: yes** → do they shrink? → why the first new proof says yes → status
+(with one paragraph on the bulb chains and the second new proof).
+The step "Back to the question" carries the link; the periods are only names for the copies. Cut:
+why it matters (hyperbolicity), the bulb chain 3, 12, 60, 360 and its views, the ratios.
+
+**The idea of the proof** ("Why is there a limit?", user request 2026-12-25) is the outline of the
+primitive paper's section 1 in three sentences: Theorem 1.4, `W(F) >= c0 p W(RF) - p` (`W` the
+reciprocal modulus), with `W = 2 pi` for the whole polynomial, bounds how little space the small
+Julia sets can have, and from that the copy's size follows. c0 is not known, so the card says "not
+much either", not "even less". The satellite paper has another argument (no such bound holds there)
+and is only named.
+
+**Dated text.** The step "Is it proven now?" gives the status on 29 December 2026: proven, and checked
+by Lean, but not known to be reviewed by an expert. (Until then it said "claimed, not proven"; the
+Lean proof appeared on 25 December, found in the check before the release.) Check this step before
+every release. The other steps do not depend on the date. The Feigenbaum tour's "Chaos" step
+said "Nobody knows" about other parts inside the set (density of hyperbolicity); the same Lean
+repository proves that there are none, so it says that now.
+
+The nuclei follow the paper's Figure 1. Computed by Newton on `f^p(0) = 0` (f64, 2026-12-23), with
+the main component's conformal radius r from the paper's formula (1.1):
+
+| Chain | Periods | Nuclei | Ratio of successive r |
+| --- | --- | --- | --- |
+| free minibrots | 3, 12, 60 | -1.7548777; -1.7588096 + 0.0189950i; -1.7587130 + 0.0190512i | 120, 214 |
+| period doubling | 4, 8, 16 | -1.3107026; -1.3815475; -1.3969454 | 4.6, 4.6 |
+| growing ratios (no longer shown) | 3, 12, 60, 360 | -0.1225612 + 0.7448618i; -0.0247956 + 0.7406850i; -0.0269385 + 0.7356517i; -0.0270516 + 0.7358118i | 17, 28, 40 |
+
+The circle in "Back to the question" is the same one scaled to the period-60 copy (radius
+1.42e-6). The circle in "How small do they get?" has radius 3.725 r round the period-3 nucleus: it passes through
+the copy's far tip at -1.79033. The minibrots N finds are not a chain in the tour's sense (period 7
+after 3), and the last step says so.
+
+`interior: flat` from step 2 to 10: with the period colouring, the period-4 and period-12 bulbs and
+the period-3 bulb show streaks of another colour near their attachment points at these views
+(seen 2026-12-23, M1 Pro, release; cause not investigated). Checked in the app with
+`--ui-demo=tour-one-piece`.
 
 ### The steps tour (2026-10-27)
 
@@ -4220,6 +4282,7 @@ kept 50 ms after comparing both in a real window, and the switch and the 12 ms p
 
 - [Smooth and efficient zooming and panning (van Wijk & Nuij)](../sources/van-wijk-nuij-smooth-zooming.md)
 - [Mu-Ency: Newton-Raphson zooming (embedded Julia set sizes)](../sources/muency-newton-raphson-zooming.md)
+- [Jaswal: The Mandelbrot set is locally connected (preprints and a Lean proof)](../sources/jaswal-mlc-preprints.md)
 - [Kisaka: Julia sets in the Mandelbrot set and small Mandelbrot sets (seminar abstract)](../sources/kisaka-julia-sets-in-mandelbrot.md)
 - [Ottosson: A perceptual color space for image processing (OKLab)](../sources/ottosson-oklab.md)
 - [Cosmic history timeline: epoch times after the Big Bang (PDG, Planck, NASA, ESA, CERN)](../sources/cosmic-history-timeline.md)

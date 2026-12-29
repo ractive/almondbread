@@ -22,7 +22,7 @@ New here? The **walkthrough** shows the controls in about a minute: Help ▸ *Sh
 - **Double tap** zooms in (keep tapping to go further); a **two-finger tap** zooms out.
 - **Twist** two fingers to turn the picture.
 - **Hold** a finger still for more: seek a minibrot, the orbit, fly here, copy the place.
-- The **throttle** at the edge is a gear lever: slide its knob up to fly in, down to fly out, to the middle (**M**) to stop. It stays where you leave it; the arrows at its ends change one gear.
+- The **throttle** at the edge is a gear lever: slide its knob up to fly in, down to fly out, to the middle (**M**) to stop. It stays where you leave it; the arrows at its ends change one gear, a tap on a notch jumps to that gear, and a double tap stops.
 - The **cockpit** at the bottom: tap the plane for the autopilot, the sparkles for a journey, the wheel to stop.
 - The round buttons turn the orbit, the mini-map and the size scale on and off, fly to coordinates and open the control center (its button stays lit while it is open; tap it again or the **✕** at the top of the control center to close it).
 - While something flies (cruise, autopilot, a journey): **rest a finger** to steer, **swipe** to move the picture. A finger held still for a moment steers towards it while it stays down, even if it then slides (in the autopilot it suggests a direction; on a journey it takes the wheel). A quick swipe moves the picture with your finger and the zoom goes on.

@@ -73,6 +73,27 @@ final class TourDiscoveryUITests: XCTestCase {
         XCTAssertFalse(app.buttons["Next ›"].exists, "the tour did not end")
     }
 
+    /// Every card of "One piece, everywhere?" with its picture (screenshots `one-piece-N`, to look
+    /// at); "Finish" ends the tour.
+    func testOnePieceTourCards() throws {
+        app.launchArguments = ["--ui-demo=tour-one-piece"]
+        app.launch()
+        XCTAssertTrue(canvas.waitForExistence(timeout: 30), "no fractal view")
+        XCTAssertTrue(app.buttons["Next ›"].waitForExistence(timeout: 10), "the tour did not start")
+        settle(4)
+        let count = try XCTUnwrap(counter(), "no card").1
+        for n in 1...count {
+            XCTAssertEqual(counter()?.0, n, "not on card \(n)")
+            shot("one-piece-\(n)")
+            guard n < count else { break }
+            app.buttons["Next ›"].tap()
+            settle(5)
+        }
+        app.buttons["Finish"].tap()
+        settle(1.5)
+        XCTAssertFalse(app.buttons["Finish"].exists, "the tour did not end")
+    }
+
     /// Seek minibrot at the Airplane (the `seek` demo scene): the HUD says "Minibrot, period 7"
     /// with "What's a period?" under it; tapping that starts the minibrot-periods tour.
     func testPeriodLinkStartsTheTour() throws {

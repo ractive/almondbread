@@ -57,6 +57,7 @@
 * [Imagina README](imagina-readme.md)
 * [Inigo Quilez: Mandelbulb](quilez-mandelbulb.md)
 * [Inter typeface (Rasmus Andersson), release 4.1](inter-font.md)
+* [Jaswal: The Mandelbrot set is locally connected (preprints and a Lean proof)](jaswal-mlc-preprints.md)
 * [Kalles Fraktaler 2 + (home page)](kf-page.md)
 * [Kalles Fraktaler 2 + manual](kf-manual.md)
 * [KF Movie Maker user guide (Maths Town)](maths-town-kfmoviemaker-guide.md)

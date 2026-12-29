@@ -64,8 +64,8 @@ place: pi-at-the-neck
 The π meter stays on until the end of the tour. It counts the point in the middle of the view whenever the view is centred on the vertical line above the neck, or on the horizontal line to the right of the cusp. Zoom in along the line yourself and watch the digits.
 
 ::: mac
-**Finish** or **End tour** (or **Esc** twice) ends the tour, switches the π meter off and brings back your view and settings. **Back** (or **←**) goes back a card.
+**Finish** ends the tour and you stay here. **End tour** (or **Esc** twice) takes you back to the view you had before the tour. Both switch the π meter off and bring back your own settings. **Back** (or **←**) goes back a card.
 :::
 ::: touch
-**Finish** or **End tour** ends the tour, switches the π meter off and brings back your view and settings. **Back** goes back a card.
+**Finish** ends the tour and you stay here. **End tour** takes you back to the view you had before the tour. Both switch the π meter off and bring back your own settings. **Back** goes back a card.
 :::

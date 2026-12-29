@@ -8,9 +8,7 @@ struct ContentView: View {
     @State private var showInspector = UIDemo.enabled && !UIDemo.hidesSidebar && !UIPerf.openScene
     @State private var showFlyTo = false
     @State private var fullScreenSidebar = FullScreenSidebar()
-    /// Whether the control center showed before a tour step opened or closed it (it comes back
-    /// so at the tour's end).
-    @State private var inspectorBeforeTour: Bool?
+    @State private var tourPanel = TourPanel()
     private var walkthroughOffer = WalkthroughOffer.shared
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.verticalSizeClass) private var verticalSizeClass
@@ -342,18 +340,16 @@ struct ContentView: View {
 }
 
 extension ContentView {
-    /// A tour step's `control-center: open | closed`; at the tour's end the control center is
-    /// back as it was before the first step that changed it.
+    /// A tour closes the control center at its start and brings it back at its end; a step's
+    /// `control-center:` opens or closes it (`TourPanel`).
     func tourControlCenter(old: TourStepInfo?, new: TourStepInfo?) {
         guard let new else {
-            if old != nil, let before = inspectorBeforeTour { showInspector = before }
-            inspectorBeforeTour = nil
+            if old != nil { showInspector = tourPanel.ended(shown: showInspector) }
             return
         }
-        if old?.tourId != new.tourId { inspectorBeforeTour = nil }
-        guard old?.index != new.index || old?.tourId != new.tourId, !new.controlCenter.isEmpty else { return }
-        if inspectorBeforeTour == nil { inspectorBeforeTour = showInspector }
-        showInspector = new.controlCenter == "open"
+        let newTour = old?.tourId != new.tourId
+        guard newTour || old?.index != new.index else { return }
+        showInspector = tourPanel.entered(newTour: newTour, control: new.controlCenter, shown: showInspector)
     }
 
     /// The control center's presentation. iOS restores an inspector that was open when the app
@@ -567,6 +563,7 @@ struct HUDView: View {
         .monospacedDigit()
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: maxWidth, alignment: .leading)
+        .modifier(SteadySize())
         .padding(.horizontal, 10)
         .padding(.vertical, 8)
         .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 10, style: .continuous))

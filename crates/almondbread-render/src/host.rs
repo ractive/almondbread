@@ -791,10 +791,8 @@ impl<B: GpuBackend + Clone> Host<B> {
             self.overlay.pi.stop_flight();
         }
         let view = saved_view.unwrap_or_else(|| self.renderer.viewport.clone());
-        // The tour's fractal (F2; the user's comes back with the saved settings at the end).
-        let formula = tour.formula;
+        // (The plan's settings carry the tour's fractal; the user's is among the saved ones.)
         let (player, plan) = TourPlayer::start(tour, self.tour_snapshot(), view, now);
-        self.renderer.settings.formula = formula;
         self.tour = Some(player);
         self.apply_tour_plan(plan, now);
         self.tour_goal_from_here();
@@ -824,17 +822,40 @@ impl<B: GpuBackend + Clone> Host<B> {
             && self.tour.as_ref().is_some_and(|t| t.goal_met(&self.renderer.viewport))
     }
 
-    /// Ends the tour: the saved settings come back and the view flies back to where it was
-    /// (jumps when the flight would take over ~5 s, or at once without `fly`: the parameter lab
-    /// keeps the view as its way back). False without a tour.
-    pub fn end_tour(&mut self, fly: bool, now: f64) -> bool {
-        let Some(t) = self.tour.take() else { return false };
+    /// Takes the tour down and brings the saved settings back; the view it was started from.
+    fn close_tour(&mut self) -> Option<Viewport> {
+        let t = self.tour.take()?;
         if self.overlay.pi.flying() {
             self.overlay.pi.stop_flight();
         }
         let (saved, view) = t.finish();
         self.apply_tour_snapshot(&saved);
         self.overlay.tour = Default::default();
+        Some(view)
+    }
+
+    /// "Finish" on the last step: the saved settings come back, the view stays where it is, in
+    /// the fractal it shows (kb: decisions/controls "Guided tours"). A motion under way goes on.
+    /// False without a tour.
+    pub fn finish_tour(&mut self) -> bool {
+        let shown = self.renderer.settings.formula;
+        if self.close_tour().is_none() {
+            return false;
+        }
+        self.renderer.settings.formula = shown;
+        if !shown.is_julia() {
+            // The tour was started in a Julia view: that view's way back is not this view's.
+            self.julia_return = None;
+            self.overlay.way_back_reference = None;
+        }
+        true
+    }
+
+    /// "End tour": the saved settings come back and the view flies back to where it was
+    /// (jumps when the flight would take over ~5 s, or at once without `fly`: the parameter lab
+    /// keeps the view as its way back). False without a tour.
+    pub fn end_tour(&mut self, fly: bool, now: f64) -> bool {
+        let Some(view) = self.close_tour() else { return false };
         let r = &mut self.renderer;
         let start = r.viewport.clone();
         r.navigator.jumped();

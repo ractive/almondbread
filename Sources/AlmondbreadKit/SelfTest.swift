@@ -237,7 +237,10 @@ public enum UIDemo {
         return CGSize(width: parts[0], height: parts[1])
     }
     /// `tour-<id>` scenes show the canvas and the tour card without the control center.
-    static var hidesSidebar: Bool { scene?.hasPrefix("tour-") == true }
+    /// (`--ui-demo-sidebar`: open all the same, to see the tour close it and bring it back.)
+    static var hidesSidebar: Bool {
+        scene?.hasPrefix("tour-") == true && !CommandLine.arguments.contains("--ui-demo-sidebar")
+    }
 
     /// The control center's section state in a demo: a volatile suite, emptied at launch (all
     /// sections open; the perf scene starts with Places and a few others collapsed), so a
@@ -463,12 +466,12 @@ public enum UIDemo {
             model.mapEnabled = true
             model.mapLevels = 2
             model.cosmicScale = true
-        case "julia", "julia-deep":
+        case "julia", "julia-deep", "help-julia":
             // The Julia panel (kb: plans/f1-julia-view) at the end of the map row, the orbit on
             // the Douady rabbit's c (the top bulb's centre), the maps at their default three
             // levels; `-deep`: at 1e-9 in seahorse valley, the maps' deeper levels and the panel
             // of the pointer's c (inside a period-39 component there).
-            if scene == "julia" {
+            if scene != "julia-deep" {
                 try? explorer.setViewport(re: "-0.5", im: "0.1", scale: 0.0035)
                 _ = explorer.input(event: .pointer(x: (-0.122561166876654 + 0.5) / 0.0035,
                                                    y: (0.744861766619744 - 0.1) / 0.0035))
@@ -643,14 +646,15 @@ public enum UIDemo {
                    let w = NSApplication.shared.windows.first(where: { $0.isVisible && $0.contentView != nil && $0 !== helpWindow
                        && !String(describing: type(of: $0)).contains("Popover") }) {
                     // help-canvas: press the cosmic scale's badge, capture once its popover is up.
-                    // help-cockpit: the cockpit's badge, pressed through the real hit test.
-                    if scene == "help-cockpit" {
+                    // help-cockpit, help-julia: that panel's badge, pressed through the real hit test.
+                    if scene == "help-cockpit" || scene == "help-julia" {
+                        let topic = String(scene.dropFirst("help-".count))
                         if helpShownAt == nil, let root = w.contentView, let fractal = findFractalView(root) {
                             let badges = explorer.helpBadges()
                             print("ui-demo: badges " + badges.map { "\($0.topic) \(Int($0.x)),\(Int($0.y))" }.joined(separator: " · "))
-                            if let b = badges.first(where: { $0.topic == "cockpit" }) {
+                            if let b = badges.first(where: { $0.topic == topic }) {
                                 let hit = model.helpPress(x: b.x, y: b.y, size: fractal.bounds.size)
-                                print("ui-demo: cockpit badge press hit=\(hit) popover=\(model.canvasHelp?.topic.rawValue ?? "none")")
+                                print("ui-demo: \(topic) badge press hit=\(hit) popover=\(model.canvasHelp?.topic.rawValue ?? "none")")
                             }
                             helpShownAt = Date()
                         }

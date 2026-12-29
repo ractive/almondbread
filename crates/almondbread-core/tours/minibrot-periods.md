@@ -107,4 +107,4 @@ To move the marker and its dots, hold a finger on the picture and choose *Orbit 
 
 Move the marker into the bulbs and the copies. The line above the mini-map then says *settles into a period-… cycle* (a cycle is a loop) with the period of that place.
 
-**N** always picks the copy with the **lowest period** in or near the view: the biggest and simplest one. Each further press picks a longer loop. **End tour** (or **Esc** twice) brings back your view and settings.
+**N** always picks the copy with the **lowest period** in or near the view: the biggest and simplest one. Each further press picks a longer loop. **Finish** ends the tour and you stay here. **End tour** (or **Esc** twice) takes you back to the view you had before the tour. Both bring back your own settings.
