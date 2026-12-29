@@ -161,8 +161,8 @@ Move the pointer over the picture; no click is needed. The marker is now a small
 Move the marker into the black shape: its dots stay on the picture. They come closer to one place, or they keep jumping between a few places. Move it outside: after a few steps or after many, its dots leave the picture, because z escapes.
 
 ::: touch
-**End tour** and **Finish** do the same: they end the tour and bring back the view and colours you had before the tour.
+**Finish** ends the tour and you stay here. **End tour** takes you back to the view you had before the tour. Both bring back your own settings.
 :::
 ::: mac
-**End tour** and **Finish** (or **Esc** twice) do the same: they end the tour and bring back the view and colours you had before the tour.
+**Finish** ends the tour and you stay here. **End tour** (or **Esc** twice) takes you back to the view you had before the tour. Both bring back your own settings.
 :::

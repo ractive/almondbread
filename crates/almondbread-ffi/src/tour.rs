@@ -299,6 +299,16 @@ impl Explorer {
         self.with_host(|h| h.tour.is_some().then(|| info(h, None)))
     }
 
+    /// "Finish" on the last step: the saved settings come back (returned, `active` false), the
+    /// view stays, in the fractal it shows. None without a running tour.
+    pub fn finish_tour(&self) -> Option<TourStepInfo> {
+        self.with_host(|h| {
+            let ended = h.tour.as_ref().map(|t| (t.tour.id.clone(), t.tour.title.clone()))?;
+            h.finish_tour();
+            Some(info(h, Some(ended)))
+        })
+    }
+
     /// Ends the tour: the saved settings come back (returned, `active` false) and the view
     /// flies back to where the tour started (jumps when the flight would take over ~5 s, or at
     /// once without `fly`: on the way into the parameter lab). None without a running tour.

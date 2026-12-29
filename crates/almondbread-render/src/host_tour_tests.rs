@@ -181,3 +181,53 @@ fn steps_tour_shows_its_dots_one_step_at_a_time() {
         assert_eq!(ring, circle.then_some(2.0), "step {index}: the circle of radius 2");
     }
 }
+
+/// "Finish" stays where the user is (2026-12-25: it threw the user back to the start): the view
+/// and its fractal stay, the settings from before the tour come back; "End tour" goes back.
+#[test]
+fn finish_keeps_the_view_and_end_tour_goes_back() {
+    use almondbread_core::{Formula, InteriorMode};
+    for finish in [true, false] {
+        let mut rig = Rig::new();
+        rig.host.renderer.settings.formula = Formula::BurningShip;
+        rig.host.renderer.settings.palette_id = "fire".into();
+        rig.host.renderer.settings.interior_mode = InteriorMode::Angle;
+        rig.host.overlay.settings.orbit = false;
+        let before = rig.host.renderer.viewport.clone();
+        let saved = rig.host.tour_snapshot();
+        // A way back from a Julia view the tour was started in.
+        rig.host.julia_return = Some((before.clone(), Formula::Mandelbrot));
+        rig.start_limits_tour();
+        assert_eq!(
+            rig.host.renderer.settings.formula,
+            Formula::Mandelbrot,
+            "the tour's fractal"
+        );
+        let last = rig.host.tour.as_ref().expect("tour").len() - 1;
+        let t = rig.now();
+        assert!(rig.host.tour_go(last, t));
+        // The user explores on from the last step.
+        rig.host.renderer.navigator.jumped();
+        let here = Viewport::new(-0.7436, 0.1318, 1e-6);
+        rig.host.renderer.viewport = here.clone();
+        let t = rig.now();
+        if finish {
+            assert!(rig.host.finish_tour());
+            assert!(rig.host.renderer.navigator.flight().is_none(), "no way back flown");
+            assert_eq!(rig.host.renderer.viewport, here);
+            assert!(rig.host.julia_return.is_none());
+        } else {
+            assert!(rig.host.end_tour(false, t));
+            assert_eq!(rig.host.renderer.viewport, before);
+            assert!(rig.host.julia_return.is_some());
+        }
+        assert!(rig.host.tour.is_none());
+        let mut want = saved;
+        if finish {
+            want.settings.formula = Formula::Mandelbrot;
+        }
+        want.settings.learned_iterations = rig.host.renderer.settings.learned_iterations;
+        assert_eq!(rig.host.tour_snapshot(), want, "finish: {finish}");
+        assert!(!rig.host.finish_tour(), "nothing left to finish");
+    }
+}

@@ -54,6 +54,7 @@ const BUNDLED: &[(&str, &str)] = &[
     ("doubling", include_str!("../tours/doubling.md")),
     ("feigenbaum", include_str!("../tours/feigenbaum.md")),
     ("misiurewicz", include_str!("../tours/misiurewicz.md")),
+    ("one-piece", include_str!("../tours/one-piece.md")),
     ("julia", include_str!("../tours/julia.md")),
     ("pi", include_str!("../tours/pi.md")),
     // The first-launch walkthrough (hidden: not in the tour lists; its end offers the first).
@@ -1128,8 +1129,11 @@ impl TourPlayer {
         } else {
             None
         };
+        // The tour's fractal, not the one the user came from.
+        let mut snapshot = self.current.apply(&self.saved);
+        snapshot.settings.formula = self.tour.formula;
         StepPlan {
-            snapshot: self.current.apply(&self.saved),
+            snapshot,
             view,
             pi_hunt: self.tour.steps[index].pi_hunt,
         }
@@ -1166,7 +1170,8 @@ impl TourPlayer {
         self.current.circle.as_ref()
     }
 
-    /// Ends the tour: the settings and the view to restore.
+    /// Ends the tour: the settings to restore and the view it was started from ("End tour" goes
+    /// back there, "Finish" stays).
     pub fn finish(self) -> (Snapshot, Viewport) {
         (self.saved, self.saved_view)
     }
@@ -1981,9 +1986,15 @@ mod tests {
         let mut saved = snapshot();
         saved.settings.auto_iterations = true;
         saved.settings.interior_mode = InteriorMode::Angle;
+        saved.settings.formula = Formula::BurningShip;
         saved.overlay.orbit = false;
         let view = Viewport::new(-0.1, 0.65, 1e-5);
         let (mut player, plan) = TourPlayer::start(tour, saved.clone(), view.clone(), 0.0);
+        assert_eq!(
+            plan.snapshot.settings.formula,
+            Formula::Mandelbrot,
+            "the tour's fractal"
+        );
         // Step one: its view (flown to), orbit on, 64 iterations, the ember look, the probe.
         let (v, jump) = plan.view.expect("view");
         assert!(!jump);
@@ -2017,6 +2028,7 @@ mod tests {
         let (v, jump) = again.view.expect("back returns to the step's view");
         assert!(!jump && (v.center.re() + 0.5).abs() < 1e-15);
         assert_eq!(again.snapshot.settings.manual_iterations, 64);
+        assert_eq!(again.snapshot.settings.formula, Formula::Mandelbrot);
         assert!(!again.snapshot.settings.auto_iterations);
         // The end restores the saved settings and view.
         let (restored, back) = player.finish();

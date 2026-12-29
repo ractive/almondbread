@@ -101,9 +101,9 @@ To the left of the Feigenbaum point (labelled), the set looks like a thin line a
 
 But here and there on the spike, order comes back: for c in a small part of the spike, the dots settle into a loop again. Most of these parts are tiny. Three of them are on the marker’s path, with loops of 12, 14 and 10 places. They are too small to see at this zoom. The next card shows a big one.
 
-Some questions here are still open: no mathematician knows the answer yet. Holly Krieger, a mathematician, says that nobody knows if the dots of c = −1.5 (labelled) settle into a loop in the end.
+One question here is still open: no mathematician knows the answer yet. Holly Krieger, a mathematician, says that nobody knows if the dots of c = −1.5 (labelled) settle into a loop in the end.
 
-A second open question: in the heart and in every bulb, the dots settle into a loop. Could there be other parts inside the set where the dots never settle? Nobody knows (Numberphile: [The Mystery of Hyperbolicity](https://www.youtube.com/watch?v=eC9-1wY7FvU)).
+A second question was open for about 40 years: in the heart and in every bulb, the dots settle into a loop. Could there be other parts inside the set where the dots never settle? This video is from the time when nobody knew (Numberphile: [The Mystery of Hyperbolicity](https://www.youtube.com/watch?v=eC9-1wY7FvU)). In December 2026 a proof appeared that says no, and a computer has checked it. The tour *One piece, everywhere?* tells you more about this proof.
 
 ## Order returns
 center: -1.768, 0
@@ -137,12 +137,12 @@ Now the marker and its dots follow the pointer. Move the pointer along the real 
 
 Keep the pointer exactly on the real line. A little above or below it, c has an imaginary part, and the dots leave the line and go round in other shapes. To see the small bulbs near the Feigenbaum point, zoom in there: point at it and hold **Space**, or pinch on the trackpad, or use the mouse wheel. **Shift + Space** zooms out.
 
-**Finish** or **End tour** (or **Esc** twice) ends the tour and brings back your view and settings. **Back** (or **←**) goes back a card.
+**Finish** ends the tour and you stay here. **End tour** (or **Esc** twice) takes you back to the view you had before the tour. Both bring back your own settings. **Back** (or **←**) goes back a card.
 :::
 ::: touch
 Now you move the marker: hold a finger on the picture, choose *Orbit Here*, and keep the finger down to drag the marker. Move it along the real line: through the big bulb, past −1.25 into the smaller bulbs, and onto the spike. Watch the loops split into 2, 4, 8, … places, and then turn into chaos.
 
 Keep the marker exactly on the real line. A little above or below it, c has an imaginary part, and the dots leave the line and go round in other shapes. To see the small bulbs near the Feigenbaum point, pinch with two fingers to zoom in there.
 
-**Finish** or **End tour** ends the tour and brings back your view and settings. **Back** goes back a card.
+**Finish** ends the tour and you stay here. **End tour** takes you back to the view you had before the tour. Both bring back your own settings. **Back** goes back a card.
 :::

@@ -57,9 +57,9 @@ The control center starts with **Places**: famous views, from the seahorse valle
 A tour walks you through one piece of the maths, step by step. Start one from **View ▸ Tours**, the **Tours** section of the control center, or the **Tour** button of a place that has one (for example the *Feigenbaum Point*).
 
 - A card at the bottom right explains each step. The tour flies the view there, sets the colours and overlays, and moves the orbit's point for you, so you can watch what the text describes.
-- **Next ›** or **→** goes on, **‹ Back** or **←** goes back, **End tour** or **Esc** twice ends it (one **Esc** stops the motion, as anywhere).
+- **Next ›** or **→** goes on, **‹ Back** or **←** goes back, **End tour** or **Esc** twice ends it and takes you back to where you started (one **Esc** stops the motion, as anywhere).
 - Look around in between as you like; **Next** carries on from the tour's own next view.
-- When the tour ends, your view and settings come back as they were.
+- **Finish** on the last step ends the tour and leaves you where you are. Your own colours and settings come back either way.
 - The **walkthrough** is a tour of the app itself: the cockpit, the throttle, the buttons and the control center, each ringed in gold while the card explains it. It sits at the top of the Tours list and in the Help menu.
 - The Tours list shows each tour with a picture, how many steps it has and about how long it takes. A tick marks the ones you have finished.
 - The last step offers the **Next tour**: one tap or click starts it. The tours form a series, from what the colours mean to π.

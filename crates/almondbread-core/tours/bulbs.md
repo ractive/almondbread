@@ -153,10 +153,10 @@ marker: off
 ::: mac
 Now the marker and its dots follow the pointer. Point into any bulb and count the places its dots move round. Then zoom in on its antenna and count the branches at the first fork.
 
-**Finish** or **End tour** (or **Esc** twice) ends the tour and brings back your view and settings. **Back** (or **←**) goes back a card.
+**Finish** ends the tour and you stay here. **End tour** (or **Esc** twice) takes you back to the view you had before the tour. Both bring back your own settings. **Back** (or **←**) goes back a card.
 :::
 ::: touch
 Now you move the marker: hold a finger on the picture, choose *Orbit Here*, and keep the finger down to drag the marker. Put it into any bulb and count the places its dots move round. Then zoom in on its antenna and count the branches at the first fork.
 
-**Finish** or **End tour** ends the tour and brings back your view and settings. **Back** goes back a card.
+**Finish** ends the tour and you stay here. **End tour** takes you back to the view you had before the tour. Both bring back your own settings. **Back** goes back a card.
 :::

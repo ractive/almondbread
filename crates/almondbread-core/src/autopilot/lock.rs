@@ -324,7 +324,7 @@ pub fn agreement(d: (f64, f64), w: (f64, f64)) -> f64 {
 pub fn wish_in_plane(view: &Viewport, dir: (f64, f64)) -> Option<(f64, f64)> {
     let (x, y) = view.point_at_offset(dir.0, dir.1).delta_in(&view.center, view.scale);
     let r = x.hypot(y);
-    (r.is_finite() && r > 0.0).then(|| (x / r, y / r))
+    (r.is_finite() && r > 0.0).then_some((x / r, y / r))
 }
 
 /// Why a search runs.

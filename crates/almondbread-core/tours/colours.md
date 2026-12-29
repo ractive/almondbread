@@ -151,4 +151,4 @@ probe: pointer
 
 The section **Interior** in the control center (the button {icon:control-center}) switches between flat (one colour, black, as on the first cards of this tour), bubbles, period, angle and distance at any time. **Look & colour** changes the rest.
 
-**End tour** (or **Esc** twice) brings back your view and settings.
+**Finish** ends the tour and you stay here. **End tour** (or **Esc** twice) takes you back to the view you had before the tour. Both bring back your own settings.

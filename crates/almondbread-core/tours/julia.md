@@ -81,10 +81,10 @@ julia: on
 ::: mac
 Now the marker, its dots and the Julia set panel follow the pointer. Where the dots settle on one place or move round a loop, the Julia set of that point is in one piece. Where the dots escape, it is dust. Watch the panel change as you move the pointer. Later, **U** shows or hides the panel. Ben Sparks plays with Julia sets in the same way in Numberphile's [What's so special about the Mandelbrot Set?](https://www.youtube.com/watch?v=FFftmWSzgmk).
 
-**Finish** or **End tour** (or **Esc** twice) ends the tour and brings back your view and settings. **Back** (or **←**) goes back a card.
+**Finish** ends the tour and you stay here. **End tour** (or **Esc** twice) takes you back to the view you had before the tour. Both bring back your own settings. **Back** (or **←**) goes back a card.
 :::
 ::: touch
 Now you move the marker: hold a finger on the picture, choose *Orbit Here*, and keep the finger down to drag the marker. Its dots and the Julia set panel follow it. Where the dots settle on one place or move round a loop, the Julia set of that point is in one piece. Where the dots escape, it is dust. Watch the panel change as you move. Ben Sparks plays with Julia sets in the same way in Numberphile's [What's so special about the Mandelbrot Set?](https://www.youtube.com/watch?v=FFftmWSzgmk).
 
-**Finish** or **End tour** ends the tour and brings back your view and settings. **Back** goes back a card.
+**Finish** ends the tour and you stay here. **End tour** takes you back to the view you had before the tour. Both bring back your own settings. **Back** goes back a card.
 :::

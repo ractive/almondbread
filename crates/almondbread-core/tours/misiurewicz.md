@@ -89,4 +89,4 @@ To move the marker and its dots, hold a finger on the picture and choose *Orbit 
 
 Move the marker to the tips and forks of the antenna. Where the dots land on a few places and do not come closer to them, you are near a Misiurewicz point.
 
-**End tour** (or **Esc** twice) brings back your view and settings.
+**Finish** ends the tour and you stay here. **End tour** (or **Esc** twice) takes you back to the view you had before the tour. Both bring back your own settings.
