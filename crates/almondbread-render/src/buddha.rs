@@ -201,7 +201,7 @@ impl Counters {
 
     /// Share of uniform proposals whose orbit hits the view (None: too few to tell).
     pub fn rho(&self) -> Option<f64> {
-        (self.uniform_in_view >= 16).then(|| self.uniform_in_view as f64 / self.uniform as f64)
+        (self.uniform_in_view >= 16).then_some(self.uniform_in_view as f64 / self.uniform as f64)
     }
 }
 

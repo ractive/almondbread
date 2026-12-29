@@ -642,7 +642,7 @@ impl ProgressTracker {
                 if o.progress >= 1.0 {
                     return Some(0.0);
                 }
-                (o.seconds > 0.3 && o.progress > 0.0).then(|| (1.0 - o.progress) * o.seconds / o.progress)
+                (o.seconds > 0.3 && o.progress > 0.0).then_some((1.0 - o.progress) * o.seconds / o.progress)
             }
             Stage::AntiAlias => {
                 let full = self.full.unwrap_or_else(|| self.level_age(now));
@@ -952,7 +952,7 @@ mod tests {
             level_admitted: admitted,
             level_live: live,
             level_limit: limit,
-            live_min_n: (live > 0 && admitted == total).then(|| ((k - 1.0 / 3.0) * 1.5 * limit as f64) as u64),
+            live_min_n: (live > 0 && admitted == total).then_some(((k - 1.0 / 3.0) * 1.5 * limit as f64) as u64),
             soft_limit: limit,
             full_total: total,
             aa_target: 1,

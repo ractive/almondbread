@@ -102,7 +102,7 @@ impl<B: GpuBackend + Clone> Host<B> {
     fn to_pixels(&self, x: f64, y: f64) -> Option<(f64, f64)> {
         let ppp = self.points_per_pixel;
         (ppp > 0.0 && x.is_finite() && y.is_finite())
-            .then(|| (self.width as f64 / 2.0 + x / ppp, self.height as f64 / 2.0 - y / ppp))
+            .then_some((self.width as f64 / 2.0 + x / ppp, self.height as f64 / 2.0 - y / ppp))
     }
 
     /// A lab panel is under (x, y) view points from the centre, y up (as drawn last).

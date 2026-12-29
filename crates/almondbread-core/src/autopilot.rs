@@ -741,7 +741,7 @@ impl Autopilot {
         };
         self.wish_raw = pointer.and_then(|(x, y)| {
             let r = x.hypot(y);
-            (radius > 0.0 && r.is_finite() && r >= edge * radius).then(|| (x / r, y / r))
+            (radius > 0.0 && r.is_finite() && r >= edge * radius).then_some((x / r, y / r))
         });
         let changed = match (self.wish_raw, self.wish) {
             (Some(d), Some(w)) => d.0 * w.dir.0 + d.1 * w.dir.1 < WISH_TURN.cos(),
